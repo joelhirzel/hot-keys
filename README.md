@@ -34,7 +34,7 @@ Follow the Convex login/project prompts. The CLI writes `CONVEX_DEPLOYMENT` and 
 npm run dev
 ```
 
-The status pill changes to **Convex connected**, and live room creation/joining becomes available. Open the room in two browser windows to race.
+Live room creation and joining become available. Open the room in two browser windows to race.
 
 ## Commands
 

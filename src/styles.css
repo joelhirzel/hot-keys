@@ -42,8 +42,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .38; }
 .ember { position: absolute; bottom: -5px; width: 3px; height: 3px; z-index: 2; background: #ff7a3d; border-radius: 50%; box-shadow: 0 0 8px #ff5a2e; animation: ember 10.5s linear infinite; }
 .film-grain { position: absolute; inset: -50%; z-index: 6; opacity: .018; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); transform: rotate(.001deg); }
 .screen { min-height: 100vh; min-height: 100svh; position: relative; z-index: 1; animation: rise .45s ease both; }
-.connection-pill { position: fixed; z-index: 20; top: 22px; right: 26px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.09); border-radius: 99px; background: rgba(12,14,19,.72); color: #616979; font: 10px 'JetBrains Mono', monospace; letter-spacing: .06em; backdrop-filter: blur(10px); }
-.connection-pill[data-online=true] { color: #62d99b; border-color: rgba(57,217,138,.2); }
 
 .primary-button, .secondary-button, .copy-button, .icon-button, .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; transition: transform .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .primary-button { min-height: 50px; padding: 0 27px; border-radius: 9px; background: linear-gradient(135deg,#ffb454,#ff4d2e); color: #15100c; font-weight: 700; text-transform: uppercase; letter-spacing: .055em; box-shadow: 0 0 27px rgba(255,90,40,.28); }
@@ -144,7 +142,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .38; }
 .dialog label { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 18px; color: #a9afba; font-size: 12px; }.dialog label span { color: #ff9a65; font: 11px 'JetBrains Mono'; }.dialog input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #ff6938; }.dialog select { min-width: 135px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; background: #0c0e13; color: #eceff4; }.dialog .full { width: 100%; margin-top: 25px; }
 
 @media (max-width: 760px) {
-  .connection-pill { top: 14px; right: 14px; }.settings-button { top: 12px; left: 14px; }
+  .settings-button { top: 12px; left: 14px; }
   .glyph-stream { display: none; }.landing-telemetry { display: none; }.race-field { width: 160%; left: -30%; }
   .keycap { width: 41px; height: 44px; border-radius: 8px; font-size: 21px; }.wordmark { gap: 5px; }.wordmark b { width: 5px; }
   .brand-fuse { width: min(280px,76vw); margin-top: 17px; }.tagline { font-size: 12px; }.steps { display: none; }.landing-actions { margin-top: 36px; }.setup-note { padding: 0 16px; }

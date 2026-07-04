@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, Clipboard, Flame, Gauge, Keyboard, Radio, Settings2, Users, WifiOff, X } from "lucide-react";
+import { Check, ChevronLeft, Clipboard, Flame, Gauge, Keyboard, Settings2, Users, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import "./styles.css";
 import { calculateAccuracy, calculateWpm, type Player } from "./game/core";
@@ -17,10 +17,6 @@ export default function App({ backendEnabled, liveActions }: AppProps) {
   return (
     <main className="app-shell">
       <Backdrop active={game.screen === "landing"} />
-      <div className="connection-pill" data-online={backendEnabled}>
-        {backendEnabled ? <Radio size={13} /> : <WifiOff size={13} />}
-        {backendEnabled ? "Convex connected" : "Practice mode"}
-      </div>
 
       {game.screen === "landing" && (
         <Landing
