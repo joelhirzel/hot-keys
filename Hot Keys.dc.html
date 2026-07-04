@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#0c0e13}
+@keyframes hkGrid{from{transform:translate(0,0)}to{transform:translate(56px,56px)}}
+@keyframes hkBreathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+@keyframes hkEmber{0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:.8}60%{opacity:.5}100%{transform:translateY(-92vh) translateX(38px);opacity:0}}
+@keyframes hkScanX{0%{left:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 120px);opacity:0}}
+@keyframes hkFlame{0%,100%{text-shadow:0 0 8px rgba(255,196,107,.95),0 -6px 14px rgba(255,77,46,.85),0 -13px 24px rgba(255,40,20,.45);transform:translateY(0)}35%{text-shadow:0 0 13px rgba(255,214,140,1),0 -11px 22px rgba(255,77,46,.95),0 -20px 34px rgba(255,40,20,.55);transform:translateY(-2px)}70%{text-shadow:0 0 9px rgba(255,196,107,.9),0 -8px 16px rgba(255,77,46,.8),0 -15px 26px rgba(255,40,20,.4);transform:translateY(-.5px)}}
+@keyframes hkFlicker{0%,100%{opacity:1}42%{opacity:.7}58%{opacity:.95}74%{opacity:.55}}
+@keyframes hkShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-3px)}}
+@keyframes hkRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hkPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes hkPop{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:scale(1)}}
+@keyframes hkCursor{0%,100%{box-shadow:0 0 6px rgba(255,122,61,.7)}50%{box-shadow:0 0 16px rgba(255,122,61,1),0 0 30px rgba(255,60,30,.5)}}
+@keyframes hkTip{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes hkWinner{0%,100%{filter:drop-shadow(0 0 14px rgba(255,90,40,.45))}50%{filter:drop-shadow(0 0 30px rgba(255,90,40,.85))}}
+@keyframes hkDash{to{stroke-dashoffset:-40}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0c0e13;color:#eceff4;font-family:'Space Grotesk',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+
+<!-- ============ ANIMATED BACKDROP ============ -->
+<div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0">
+  <div style="position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);background-size:56px 56px;animation:hkGrid 26s linear infinite"></div>
+  <div style="position:absolute;left:50%;bottom:-320px;width:980px;height:640px;background:radial-gradient(closest-side, rgba(255,90,40,.11), transparent 72%);animation:hkBreathe 7s ease-in-out infinite"></div>
+  <span style="position:absolute;left:12%;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ff7a3d;animation:hkEmber 11s linear infinite"></span>
+  <span style="position:absolute;left:28%;bottom:-8px;width:2px;height:2px;border-radius:50%;background:#ffb454;animation:hkEmber 14s linear 3s infinite"></span>
+  <span style="position:absolute;left:44%;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ff5a2e;animation:hkEmber 9.5s linear 6s infinite"></span>
+  <span style="position:absolute;left:58%;bottom:-8px;width:2px;height:2px;border-radius:50%;background:#ff7a3d;animation:hkEmber 13s linear 1.5s infinite"></span>
+  <span style="position:absolute;left:72%;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ffb454;animation:hkEmber 10s linear 4.5s infinite"></span>
+  <span style="position:absolute;left:86%;bottom:-8px;width:2px;height:2px;border-radius:50%;background:#ff5a2e;animation:hkEmber 15s linear 8s infinite"></span>
+  <span style="position:absolute;left:20%;bottom:-8px;width:2px;height:2px;border-radius:50%;background:#ff7a3d;animation:hkEmber 12.5s linear 9.5s infinite"></span>
+  <span style="position:absolute;left:64%;bottom:-8px;width:2px;height:2px;border-radius:50%;background:#ffb454;animation:hkEmber 11.5s linear 7s infinite"></span>
+</div>
+
+<!-- ============ LANDING ============ -->
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Landing" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;animation:hkRise .5s ease">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.05)"><span style="position:absolute;top:0;width:120px;height:1px;background:linear-gradient(90deg,transparent,#ff7a3d,transparent);animation:hkScanX 5s ease-in-out infinite"></span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,122,61,.45);border-radius:11px;background:linear-gradient(180deg,#1c1510,#120f0c);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#ffb454;text-shadow:0 0 16px rgba(255,122,61,.8);box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)">H</span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,122,61,.45);border-radius:11px;background:linear-gradient(180deg,#1c1510,#120f0c);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#ff8a4d;text-shadow:0 0 16px rgba(255,122,61,.8);box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);animation:hkFlicker 4.5s ease-in-out infinite">O</span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,122,61,.45);border-radius:11px;background:linear-gradient(180deg,#1c1510,#120f0c);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#ff5a2e;text-shadow:0 0 16px rgba(255,90,46,.8);box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)">T</span>
+    <span style="width:16px"></span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(180deg,#181b22,#10131a);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#eceff4;box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)">K</span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(180deg,#181b22,#10131a);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#eceff4;box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)">E</span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(180deg,#181b22,#10131a);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#eceff4;box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)">Y</span>
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(180deg,#181b22,#10131a);font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:#eceff4;box-shadow:0 5px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)">S</span>
+  </div>
+  <div style="margin-top:28px;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:#7d8494">Type faster than the fire.</div>
+  <div style="margin-top:50px;display:flex;flex-direction:column;align-items:center;gap:18px">
+    <button onClick="{{ onCreate }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#ffb454,#ff4d2e);color:#12100c;border:none;border-radius:9px;padding:17px 48px;cursor:pointer;box-shadow:0 0 26px rgba(255,90,40,.32);transition:transform .15s ease, box-shadow .15s ease" style-hover="transform:translateY(-2px);box-shadow:0 0 44px rgba(255,90,40,.55)">Create Lobby</button>
+    <div style="display:flex;align-items:center;gap:12px;color:#4b515f;font-size:12px;letter-spacing:.22em;text-transform:uppercase"><span style="display:block;width:54px;height:1px;background:rgba(255,255,255,.09)"></span>or<span style="display:block;width:54px;height:1px;background:rgba(255,255,255,.09)"></span></div>
+    <div style="display:flex;gap:10px">
+      <input value="{{ joinCode }}" onChange="{{ onJoinInput }}" onKeyDown="{{ onJoinKey }}" placeholder="ROOM CODE" maxLength="6" spellCheck="false" style="width:172px;background:#11141b;border:1px solid rgba(255,255,255,.13);border-radius:9px;color:#eceff4;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;letter-spacing:.32em;text-align:center;padding:14px 8px;outline:none;text-transform:uppercase;transition:border-color .2s ease" style-focus="border-color:rgba(255,122,61,.6);box-shadow:0 0 0 3px rgba(255,122,61,.1)"></input>
+      <button onClick="{{ onJoinSubmit }}" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#eceff4;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:0 26px;cursor:pointer;opacity:{{ joinOpacity }};transition:border-color .15s ease,color .15s ease" style-hover="border-color:rgba(255,122,61,.7);color:#ffa477">Join</button>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;display:flex;gap:28px;color:#4b515f;font-size:12.5px;letter-spacing:.06em;font-family:'JetBrains Mono',monospace">
+    <span><span style="color:#ff7a3d">01</span> create or join</span>
+    <span><span style="color:#ff7a3d">02</span> ready up</span>
+    <span><span style="color:#ff7a3d">03</span> outtype the fuse</span>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ LOBBY ============ -->
+<sc-if value="{{ isLobby }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Lobby" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;animation:hkRise .45s ease">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.05)"><span style="position:absolute;top:0;width:120px;height:1px;background:linear-gradient(90deg,transparent,#ff7a3d,transparent);animation:hkScanX 5s ease-in-out infinite"></span></div>
+  <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#7d8494">Lobby</div>
+  <div style="margin-top:14px;display:flex;align-items:center;gap:14px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;letter-spacing:.3em;padding-left:.3em;background-image:linear-gradient(135deg,#ffb454,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,90,40,.4))">{{ roomCode }}</div>
+    <button onClick="{{ onCopy }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;background:transparent;border:1px solid rgba(255,255,255,.16);color:#7d8494;border-radius:7px;padding:8px 14px;cursor:pointer;transition:all .15s ease" style-hover="border-color:rgba(255,122,61,.6);color:#ffa477">{{ copyLabel }}</button>
+  </div>
+  <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#4b515f">share — hotkeys.gg/{{ roomCode }}</div>
+
+  <div style="margin-top:46px;display:grid;grid-template-columns:repeat(4, 192px);gap:14px">
+    <sc-for list="{{ slots }}" as="p" hint-placeholder-count="4">
+      <div style="border:1px solid {{ p.border }};border-radius:13px;background:rgba(17,20,27,.85);padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:130px;justify-content:center;animation:hkRise .5s ease {{ p.delay }} both;transition:border-color .3s ease">
+        <sc-if value="{{ p.filled }}" hint-placeholder-val="{{ false }}">
+          <div style="width:48px;height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,#181b22,#10131a);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:{{ p.avatarColor }};box-shadow:0 3px 0 rgba(0,0,0,.4)">{{ p.initial }}</div>
+          <div style="font-size:14px;font-weight:600;letter-spacing:.05em">{{ p.name }}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:{{ p.readyColor }}">{{ p.readyLabel }}</div>
+        </sc-if>
+        <sc-if value="{{ p.empty }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3a4050;letter-spacing:.1em;animation:hkPulse 2.4s ease-in-out infinite">waiting…</div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:42px;display:flex;align-items:center;gap:16px">
+    <button onClick="{{ onToggleReady }}" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:{{ readyBtnColor }};border:1px solid {{ readyBtnBorder }};border-radius:9px;padding:14px 30px;cursor:pointer;transition:all .15s ease" style-hover="border-color:rgba(255,122,61,.8)">{{ readyBtnLabel }}</button>
+    <sc-if value="{{ isHost }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ onStart }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#ffb454,#ff4d2e);color:#12100c;border:none;border-radius:9px;padding:15px 44px;cursor:pointer;opacity:{{ startOpacity }};box-shadow:0 0 24px rgba(255,90,40,.3);transition:transform .15s ease" style-hover="transform:translateY(-2px)">Start Match</button>
+    </sc-if>
+    <sc-if value="{{ isGuest }}" hint-placeholder-val="{{ false }}">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#7d8494;animation:hkPulse 2s ease-in-out infinite">{{ guestHint }}</div>
+    </sc-if>
+  </div>
+  <button onClick="{{ onHome }}" style="position:absolute;top:26px;left:30px;background:none;border:none;color:#4b515f;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:color .15s ease" style-hover="color:#7d8494">← leave</button>
+</div>
+</sc-if>
+
+<!-- ============ ARENA ============ -->
+<sc-if value="{{ isArena }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Arena" style="flex:1;display:flex;flex-direction:column;position:relative;z-index:1;animation:hkRise .45s ease;padding:0 0 26px">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 36px;position:relative">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.18em;color:#4b515f">ROOM <span style="color:#7d8494">{{ roomCode }}</span></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#7d8494">{{ timeLabel }}</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.14em;color:{{ dangerColor }}">FUSE {{ dangerLabel }}</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.06)"><span style="position:absolute;top:0;width:120px;height:1px;background:linear-gradient(90deg,transparent,#ff7a3d,transparent);animation:hkScanX 4s ease-in-out infinite"></span></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:9px;padding:18px 36px 0;max-width:1000px;width:100%;margin:0 auto;box-sizing:border-box">
+    <sc-for list="{{ others }}" as="o" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:110px;display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;color:{{ o.nameColor }};white-space:nowrap;overflow:hidden"><span style="width:7px;height:7px;border-radius:2px;background:{{ o.dotColor }};flex:none"></span>{{ o.name }}</div>
+        <div style="flex:1;position:relative;height:7px;border-radius:4px;background:#161a22">
+          <div style="position:absolute;left:0;top:0;bottom:0;border-radius:4px;width:{{ o.burnPct }}%;background:linear-gradient(90deg,rgba(255,70,30,.12),rgba(255,107,53,.5))"></div>
+          <div style="position:absolute;left:0;top:0;bottom:0;border-radius:4px;width:{{ o.pct }}%;background:{{ o.barColor }};box-shadow:0 0 10px {{ o.glow }};transition:width .12s linear"></div>
+        </div>
+        <div style="width:72px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#7d8494">{{ o.wpmLabel }}</div>
+        <div style="width:76px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:{{ o.statusColor }}">{{ o.statusLabel }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 36px 0">
+    <div style="width:100%;max-width:900px;position:relative;height:16px;margin-bottom:16px">
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.08)"></div>
+      <div style="position:absolute;left:0;top:50%;height:1px;width:{{ burnPct }}%;background:linear-gradient(90deg,rgba(255,70,30,.25),#ff5a2e);transition:width .1s linear"></div>
+      <span style="position:absolute;top:50%;left:{{ burnPct }}%;width:7px;height:7px;border-radius:50%;background:#ffb454;box-shadow:0 0 12px rgba(255,122,61,1);animation:hkTip 1s ease-in-out infinite;transition:left .1s linear"></span>
+      <span style="position:absolute;top:50%;left:{{ myPct }}%;width:2px;height:10px;transform:translate(-50%,-50%);background:#eceff4;box-shadow:0 0 8px rgba(236,239,244,.8);transition:left .12s linear"></span>
+    </div>
+    <div style="position:relative;max-width:900px;width:100%">
+      <span style="position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-top:1px solid rgba(255,122,61,.55);border-left:1px solid rgba(255,122,61,.55)"></span>
+      <span style="position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-top:1px solid rgba(255,122,61,.55);border-right:1px solid rgba(255,122,61,.55)"></span>
+      <span style="position:absolute;bottom:-7px;left:-7px;width:20px;height:20px;border-bottom:1px solid rgba(255,122,61,.55);border-left:1px solid rgba(255,122,61,.55)"></span>
+      <span style="position:absolute;bottom:-7px;right:-7px;width:20px;height:20px;border-bottom:1px solid rgba(255,122,61,.55);border-right:1px solid rgba(255,122,61,.55)"></span>
+      {{ lane }}
+    </div>
+    <sc-if value="{{ showBanner }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.22em;color:{{ bannerColor }};animation:hkPulse 1.8s ease-in-out infinite">{{ bannerText }}</div>
+    </sc-if>
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:58px;padding:10px 36px 8px">
+    <div style="text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:#eceff4">{{ wpm }}</div><div style="font-size:11px;letter-spacing:.24em;color:#4b515f;margin-top:2px">WPM</div></div>
+    <div style="text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:#eceff4">{{ acc }}</div><div style="font-size:11px;letter-spacing:.24em;color:#4b515f;margin-top:2px">ACCURACY</div></div>
+    <div style="text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:{{ comboColor }}">{{ combo }}</div><div style="font-size:11px;letter-spacing:.24em;color:#4b515f;margin-top:2px">COMBO</div></div>
+    <div style="text-align:center;min-width:130px"><div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:{{ dangerColor }}">{{ buffer }}</div><div style="font-size:11px;letter-spacing:.24em;color:#4b515f;margin-top:2px">LEAD ON FIRE</div></div>
+  </div>
+  <sc-if value="{{ hotStreak }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;bottom:98px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.32em;background-image:linear-gradient(135deg,#ffb454,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,90,40,.8));animation:hkFlicker 1.1s ease-in-out infinite">HOT STREAK</div>
+  </sc-if>
+
+  <sc-if value="{{ isCountdown }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(12,14,19,.84);backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5">
+      <div key="{{ countdownLabel }}" style="font-family:'JetBrains Mono',monospace;font-size:116px;font-weight:700;background-image:linear-gradient(180deg,#ffb454,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 36px rgba(255,90,40,.6));animation:hkPop .55s cubic-bezier(.2,1.4,.4,1)">{{ countdownLabel }}</div>
+      <div style="font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#7d8494">fingers on keys</div>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ============ RESULTS ============ -->
+<sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Results" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;animation:hkRise .5s ease">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.05)"><span style="position:absolute;top:0;width:120px;height:1px;background:linear-gradient(90deg,transparent,#ff7a3d,transparent);animation:hkScanX 5s ease-in-out infinite"></span></div>
+  <div style="font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#7d8494">Winner</div>
+  <div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;background-image:linear-gradient(135deg,#ffb454,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent;animation:hkWinner 2.4s ease-in-out infinite">{{ winnerName }}</div>
+  <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#7d8494">{{ winnerSub }}</div>
+
+  <div style="margin-top:38px;width:680px;max-width:90vw;display:flex;flex-direction:column;gap:8px">
+    <div style="display:grid;grid-template-columns:44px 1fr 110px 84px 84px 90px;padding:0 18px 8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:#4b515f">
+      <span>#</span><span>PLAYER</span><span style="text-align:right">RESULT</span><span style="text-align:right">WPM</span><span style="text-align:right">ACC</span><span style="text-align:right">MISS</span>
+    </div>
+    <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:44px 1fr 110px 84px 84px 90px;align-items:center;padding:14px 18px;border:1px solid {{ r.border }};border-radius:11px;background:{{ r.bg }};animation:hkRise .5s ease {{ r.delay }} both">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:{{ r.rankColor }}">{{ r.rank }}</span>
+        <span style="font-size:14.5px;font-weight:600;letter-spacing:.04em;color:{{ r.nameColor }}">{{ r.name }}</span>
+        <span style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ r.resultColor }}">{{ r.result }}</span>
+        <span style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;color:#eceff4">{{ r.wpm }}</span>
+        <span style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;color:#7d8494">{{ r.acc }}</span>
+        <span style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;color:#7d8494">{{ r.miss }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:36px;display:flex;gap:14px">
+    <button onClick="{{ onPlayAgain }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#ffb454,#ff4d2e);color:#12100c;border:none;border-radius:9px;padding:15px 44px;cursor:pointer;box-shadow:0 0 24px rgba(255,90,40,.3);transition:transform .15s ease" style-hover="transform:translateY(-2px)">Play Again</button>
+    <button onClick="{{ onHome }}" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#7d8494;border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:14px 30px;cursor:pointer;transition:all .15s ease" style-hover="border-color:rgba(255,255,255,.4);color:#eceff4">Exit</button>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;burnSpeed&quot;: { &quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 3.5, &quot;min&quot;: 2, &quot;max&quot;: 7, &quot;step&quot;: 0.25, &quot;unit&quot;: &quot; ch/s&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Game&quot; },
+  &quot;botSkill&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;casual&quot;, &quot;ranked&quot;, &quot;demon&quot;], &quot;default&quot;: &quot;ranked&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Game&quot; },
+  &quot;textSet&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;cyber&quot;, &quot;pangram&quot;, &quot;zen&quot;], &quot;default&quot;: &quot;cyber&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Game&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    screen: 'landing', joinCode: '', roomCode: '', isHost: true,
+    players: [], phase: 'idle', countdown: 3, elapsed: 0, burn: 0,
+    text: '', copied: false, guestHint: '', shakeStamp: 0, endedAt: 0
+  };
+
+  TEXTS = {
+    cyber: [
+      "The grid hums beneath your fingers and every keystroke buys you distance from the fire. The fuse never sleeps, never stumbles, never forgives. Stay sharp, stay fast, and let the burn chase someone slower tonight.",
+      "Neon rain slides down the arcade glass while four cursors race a single flame. Speed is a habit, accuracy is a weapon, and hesitation is how good typists become smoke on the leaderboard.",
+      "Somewhere in the machine a spark is counting down. You cannot argue with it, you cannot pause it, you can only outrun it one clean character at a time until the last key falls silent."
+    ],
+    pangram: [
+      "The quick brown fox jumps over the lazy dog while a wizard quickly jinxed the gnomes before they vaporized. Pack my box with five dozen liquor jugs and watch the flame chase every idle hand across the keys.",
+      "Sphinx of black quartz, judge my vow: jackdaws love my big sphinx of quartz, and the five boxing wizards jump quickly whenever a flame begins to crawl along the bottom of the page."
+    ],
+    zen: [
+      "Breathe in, place your hands, and let the words arrive one at a time. There is no rush inside a clean rhythm; the fire only catches those who look back at their mistakes instead of the next letter.",
+      "A steady pace beats a frantic sprint. Read one word ahead, strike each key once, and the burning line will stay behind you like a sunset you never need to watch."
+    ]
+  };
+
+  BOT_NAMES = ['NEONRAT', 'KEYSMITH', 'V0LTA'];
+  BOT_COLORS = ['#5cc8db', '#a78bda', '#6fce9a'];
+
+  componentDidMount() {
+    window.addEventListener('keydown', this.onKey);
+    this._timers = [];
+    this._loop = setInterval(() => this.tick(), 50);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKey);
+    clearInterval(this._loop);
+    (this._timers || []).forEach(t => clearTimeout(t));
+  }
+  later(fn, ms) { const t = setTimeout(fn, ms); this._timers.push(t); return t; }
+  clearLater() { (this._timers || []).forEach(t => clearTimeout(t)); this._timers = []; }
+
+  burnBase() { return Number(this.props.burnSpeed ?? 3.5); }
+  skill() { return this.props.botSkill ?? 'ranked'; }
+  textPool() { return this.TEXTS[this.props.textSet ?? 'cyber'] || this.TEXTS.cyber; }
+
+  makeCode() {
+    const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    return Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join('');
+  }
+  mkPlayer(name, isYou, color) {
+    return { id: name, name, isYou, color: color || '#ff7a3d', ready: false, typed: 0, mistakes: 0, combo: 0, bestCombo: 0, status: 'alive', finishT: 0, wpm: 0 };
+  }
+
+  enterLobby(isHost) {
+    this.clearLater();
+    const players = [this.mkPlayer('YOU', true)];
+    this.setState({ screen: 'lobby', isHost, roomCode: this.makeCode(), players, copied: false, guestHint: 'waiting for players…', phase: 'idle' });
+    this.BOT_NAMES.forEach((n, i) => {
+      this.later(() => {
+        this.setState(s => ({ players: [...s.players, this.mkPlayer(n, false, this.BOT_COLORS[i])] }));
+        this.later(() => {
+          this.setState(s => ({ players: s.players.map(p => p.id === n ? { ...p, ready: true } : p) }));
+          if (!isHost) this.maybeGuestAutostart();
+        }, 700 + Math.random() * 1400);
+      }, (isHost ? 900 : 350) + i * (isHost ? 950 : 320));
+    });
+  }
+  maybeGuestAutostart() {
+    const s = this.state;
+    if (s.isHost || s.screen !== 'lobby') return;
+    const all = s.players.length === 4 && s.players.every(p => p.ready);
+    if (all && !this._guestGo) {
+      this._guestGo = true;
+      this.setState({ guestHint: 'host is starting the match…' });
+      this.later(() => { this._guestGo = false; this.startCountdown(); }, 1800);
+    }
+  }
+
+  startCountdown() {
+    if (this.state.phase === 'countdown' || this.state.phase === 'run') return;
+    this.setState({ screen: 'arena', phase: 'countdown', countdown: 3 });
+    const step = (n) => {
+      if (n === 0) {
+        this.setState({ countdown: 0 });
+        this.later(() => this.go(), 650);
+      } else {
+        this.setState({ countdown: n });
+        this.later(() => step(n - 1), 800);
+      }
+    };
+    step(3);
+  }
+
+  go() {
+    const pool = this.textPool();
+    const text = pool[Math.floor(Math.random() * pool.length)];
+    const ranges = { casual: [32, 52], ranked: [52, 78], demon: [78, 105] };
+    const [lo, hi] = ranges[this.skill()] || ranges.ranked;
+    this._bots = {};
+    this.state.players.forEach(p => {
+      if (!p.isYou) {
+        const wpm = lo + Math.random() * (hi - lo);
+        this._bots[p.id] = { cps: wpm * 5 / 60, stumbleT: 0, acc: 0.94 + Math.random() * 0.05, buf: 0 };
+      }
+    });
+    this._t0 = performance.now();
+    this.setState(s => ({
+      phase: 'run', text, burn: 0, elapsed: 0, endedAt: 0,
+      players: s.players.map(p => ({ ...p, typed: 0, mistakes: 0, combo: 0, bestCombo: 0, status: 'alive', finishT: 0, wpm: 0 }))
+    }));
+  }
+
+  tick() {
+    const s = this.state;
+    if (s.phase !== 'run') return;
+    const t = (performance.now() - this._t0) / 1000;
+    const grace = 4, ramp = 0.06;
+    let burn = 0;
+    if (t > grace) { const d = t - grace; burn = this.burnBase() * d + 0.5 * ramp * d * d; }
+
+    const me = s.players.find(p => p.isYou);
+    const meResolved = me && me.status !== 'alive';
+    const dt = 0.05;
+    const players = s.players.map(p => {
+      if (p.status !== 'alive') return p;
+      let np = { ...p };
+      if (!p.isYou) {
+        const b = this._bots[p.id];
+        if (b.stumbleT > 0) { b.stumbleT -= dt; }
+        else {
+          if (Math.random() < 0.008) b.stumbleT = 0.3 + Math.random() * 0.5;
+          let mult = meResolved ? 1.7 : 1;
+          b.buf += b.cps * dt * mult * (0.7 + Math.random() * 0.6);
+          while (b.buf >= 1) {
+            b.buf -= 1;
+            if (Math.random() > b.acc) { np.mistakes += 1; np.combo = 0; }
+            else { np.typed += 1; np.combo += 1; np.bestCombo = Math.max(np.bestCombo, np.combo); }
+          }
+        }
+      }
+      if (np.typed >= s.text.length) {
+        np.status = 'done'; np.finishT = t;
+      } else if (burn > np.typed + 0.6) {
+        np.status = 'out'; np.finishT = t;
+      }
+      if (np.status !== 'alive') np.wpm = this.calcWpm(np.typed, t);
+      return np;
+    });
+
+    const allDone = players.every(p => p.status !== 'alive');
+    let endedAt = s.endedAt;
+    if (allDone && !endedAt) {
+      endedAt = t;
+      this.later(() => this.setState({ screen: 'results', phase: 'over' }), 1100);
+    }
+    this.setState({ players, burn, elapsed: t, endedAt });
+  }
+
+  calcWpm(chars, t) { return Math.round((chars / 5) / Math.max(t / 60, 1 / 60)); }
+
+  onKey = (e) => {
+    const s = this.state;
+    if (s.screen !== 'arena' || s.phase !== 'run') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key.length !== 1) return;
+    e.preventDefault();
+    const me = s.players.find(p => p.isYou);
+    if (!me || me.status !== 'alive') return;
+    const expected = s.text[me.typed];
+    if (e.key === expected) {
+      this.setState({
+        players: s.players.map(p => p.isYou ? { ...p, typed: p.typed + 1, combo: p.combo + 1, bestCombo: Math.max(p.bestCombo, p.combo + 1) } : p)
+      });
+    } else {
+      this.setState({
+        shakeStamp: Date.now(),
+        players: s.players.map(p => p.isYou ? { ...p, mistakes: p.mistakes + 1, combo: 0 } : p)
+      });
+    }
+  };
+
+  buildLane() {
+    const s = this.state;
+    const me = s.players.find(p => p.isYou) || { typed: 0, mistakes: 0, status: 'alive' };
+    const text = s.text || '';
+    const burnInt = Math.floor(s.burn);
+
+    // ghost cursors: map char index -> list of opponents at that position
+    const ghosts = {};
+    s.players.forEach(p => {
+      if (!p.isYou && p.status === 'alive' && p.typed < text.length) {
+        (ghosts[p.typed] = ghosts[p.typed] || []).push(p);
+      }
+    });
+
+    const spans = [];
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      let st = { transition: 'color .15s ease', position: 'relative' };
+      const children = [ch];
+      if (i < burnInt) {
+        const dist = burnInt - i;
+        if (dist <= 2) { st.color = '#c24a28'; st.opacity = 0.95; st.textShadow = '0 0 8px rgba(255,90,40,.5)'; }
+        else if (dist <= 5) { st.color = '#7a3a22'; st.opacity = 0.8; }
+        else if (dist <= 10) { st.color = '#503028'; st.opacity = 0.65; }
+        else { st.color = '#3a2b26'; st.opacity = 0.5; }
+      } else if (i <= burnInt + 1 && s.burn > 0) {
+        st.color = i === burnInt ? '#ffd68c' : '#ff8a4d';
+        st.display = 'inline-block';
+        st.whiteSpace = 'pre';
+        st.animation = 'hkFlame ' + (i === burnInt ? '.55s' : '.75s') + ' ease-in-out infinite';
+        if (i !== burnInt) st.animationDelay = '.2s';
+      } else if (i < me.typed) {
+        st.color = '#eceff4';
+        if (i >= me.typed - 3) st.textShadow = '0 0 10px rgba(255,180,120,.5)';
+      } else if (i === me.typed && me.status === 'alive') {
+        st.background = 'linear-gradient(180deg,#ffb454,#ff5a2e)'; st.color = '#12100c'; st.borderRadius = '3px';
+        st.animation = 'hkCursor 1.2s ease-in-out infinite';
+      } else {
+        st.color = '#525a68';
+      }
+      // ghost cursors of opponents
+      const gs = ghosts[i];
+      if (gs && i >= burnInt) {
+        const g = gs[0];
+        if (!(i === me.typed && me.status === 'alive')) {
+          st.boxShadow = 'inset 0 -3px 0 ' + g.color;
+        }
+        children.push(React.createElement('span', {
+          key: 'g',
+          style: {
+            position: 'absolute', top: '-13px', left: '50%', transform: 'translateX(-50%)',
+            fontSize: '8.5px', fontWeight: 700, letterSpacing: '.08em', lineHeight: 1,
+            color: g.color, whiteSpace: 'nowrap', pointerEvents: 'none',
+            textShadow: '0 0 8px ' + g.color, opacity: .9
+          }
+        }, gs.map(p => p.name[0]).join('·')));
+      }
+      spans.push(React.createElement('span', { key: i, style: st }, children));
+    }
+    const buffer = me.typed - s.burn;
+    let glow = 'inset 0 0 0 1px rgba(255,255,255,.07)';
+    if (s.burn > 0 && me.status === 'alive') {
+      if (buffer < 6) glow = 'inset 0 0 0 1px rgba(255,71,87,.45), inset 0 -26px 52px rgba(255,50,20,.18)';
+      else if (buffer < 15) glow = 'inset 0 0 0 1px rgba(255,176,32,.3), inset 0 -20px 44px rgba(255,140,30,.09)';
+    }
+    return React.createElement('div', {
+      key: 'lane-' + s.shakeStamp,
+      style: {
+        width: '100%', boxSizing: 'border-box',
+        background: 'rgba(17,20,27,.9)', borderRadius: '14px', padding: '36px 42px',
+        fontFamily: "'JetBrains Mono', monospace", fontSize: '25px', lineHeight: 2.1,
+        letterSpacing: '.02em', boxShadow: glow, userSelect: 'none',
+        animation: s.shakeStamp ? 'hkShake .18s ease' : 'none'
+      }
+    }, spans);
+  }
+
+  // ---------- actions ----------
+  onCreate = () => { this.enterLobby(true); };
+  onJoinInput = (e) => { this.setState({ joinCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) }); };
+  onJoinKey = (e) => { if (e.key === 'Enter') this.onJoinSubmit(); };
+  onJoinSubmit = () => { if (this.state.joinCode.length >= 4) this.enterLobby(false); };
+  onCopy = () => {
+    const url = 'hotkeys.gg/' + this.state.roomCode;
+    try { navigator.clipboard.writeText(url); } catch (err) {}
+    this.setState({ copied: true });
+    this.later(() => this.setState({ copied: false }), 1600);
+  };
+  onToggleReady = () => {
+    this.setState(s => ({ players: s.players.map(p => p.isYou ? { ...p, ready: !p.ready } : p) }));
+    this.later(() => this.maybeGuestAutostart(), 50);
+  };
+  onStart = () => {
+    const s = this.state;
+    if (s.players.length < 2) return;
+    if (!s.players.every(p => p.ready)) return;
+    this.startCountdown();
+  };
+  onPlayAgain = () => { this.startCountdown(); };
+  onHome = () => {
+    this.clearLater();
+    this.setState({ screen: 'landing', phase: 'idle', players: [], joinCode: '' });
+  };
+
+  // ---------- render ----------
+  renderVals() {
+    const s = this.state;
+    const me = s.players.find(p => p.isYou);
+    const t = s.elapsed;
+
+    const slots = [];
+    for (let i = 0; i < 4; i++) {
+      const p = s.players[i];
+      if (p) {
+        slots.push({
+          filled: true, empty: false, name: p.isYou ? 'YOU' : p.name, initial: p.name[0],
+          avatarColor: p.isYou ? '#ff7a3d' : p.color,
+          border: p.ready ? 'rgba(57,217,138,.35)' : 'rgba(255,255,255,.1)',
+          readyLabel: p.ready ? 'READY' : 'NOT READY',
+          readyColor: p.ready ? '#39d98a' : '#4b515f',
+          delay: (i * 0.07) + 's'
+        });
+      } else {
+        slots.push({ filled: false, empty: true, border: 'rgba(255,255,255,.06)', delay: (i * 0.07) + 's' });
+      }
+    }
+    const allReady = s.players.length >= 2 && s.players.every(p => p.ready);
+
+    const buffer = me ? Math.max(0, me.typed - s.burn) : 0;
+    let dangerLabel = 'DORMANT', dangerColor = '#7d8494';
+    if (s.phase === 'run' && s.burn > 0) {
+      if (buffer < 6) { dangerLabel = 'CRITICAL'; dangerColor = '#ff4757'; }
+      else if (buffer < 15) { dangerLabel = 'HEATING'; dangerColor = '#ffb020'; }
+      else { dangerLabel = 'BURNING'; dangerColor = '#ff7a3d'; }
+    }
+    const textLen = Math.max(s.text.length, 1);
+    const others = s.players.filter(p => !p.isYou).map(p => {
+      const alive = p.status === 'alive';
+      return {
+        name: p.name,
+        nameColor: alive ? '#7d8494' : (p.status === 'done' ? '#39d98a' : '#5a4038'),
+        dotColor: alive ? p.color : (p.status === 'done' ? '#39d98a' : '#6b3226'),
+        pct: Math.min(100, (p.typed / textLen) * 100).toFixed(1),
+        burnPct: Math.min(100, (s.burn / textLen) * 100).toFixed(1),
+        barColor: alive ? p.color : (p.status === 'done' ? '#39d98a' : '#6b3226'),
+        glow: alive ? p.color + '66' : 'rgba(0,0,0,0)',
+        wpmLabel: (p.status === 'alive' ? this.calcWpm(p.typed, Math.max(t, 0.5)) : p.wpm) + ' wpm',
+        statusLabel: p.status === 'done' ? 'FINISHED' : (p.status === 'out' ? 'BURNED' : 'TYPING'),
+        statusColor: p.status === 'done' ? '#39d98a' : (p.status === 'out' ? '#ff4757' : '#4b515f')
+      };
+    });
+
+    const myWpm = me && t > 0.5 ? this.calcWpm(me.typed, t) : 0;
+    const myAcc = me && (me.typed + me.mistakes) > 0 ? Math.round(100 * me.typed / (me.typed + me.mistakes)) : 100;
+
+    let bannerText = '', bannerColor = '#7d8494';
+    if (me && s.phase === 'run') {
+      if (me.status === 'out') { bannerText = 'BURNED OUT — SPECTATING'; bannerColor = '#ff4757'; }
+      else if (me.status === 'done') { bannerText = 'FINISHED — WAITING FOR OTHERS'; bannerColor = '#39d98a'; }
+    }
+
+    const done = s.players.filter(p => p.status === 'done').sort((a, b) => a.finishT - b.finishT);
+    const out = s.players.filter(p => p.status !== 'done').sort((a, b) => b.typed - a.typed);
+    const ordered = [...done, ...out];
+    const ranks = ordered.map((p, i) => {
+      const accP = (p.typed + p.mistakes) > 0 ? Math.round(100 * p.typed / (p.typed + p.mistakes)) : 100;
+      return {
+        rank: String(i + 1).padStart(2, '0'),
+        rankColor: i === 0 ? '#ff7a3d' : '#4b515f',
+        name: p.name, nameColor: p.isYou ? '#ffa477' : '#eceff4',
+        result: p.status === 'done' ? p.finishT.toFixed(1) + 's' : 'burned ' + Math.round(100 * p.typed / textLen) + '%',
+        resultColor: p.status === 'done' ? '#39d98a' : '#ff4757',
+        wpm: String(p.wpm || this.calcWpm(p.typed, Math.max(p.finishT || t, 1))),
+        acc: accP + '%', miss: String(p.mistakes),
+        border: i === 0 ? 'rgba(255,122,61,.4)' : 'rgba(255,255,255,.07)',
+        bg: i === 0 ? 'linear-gradient(90deg, rgba(255,122,61,.09), rgba(255,122,61,.02))' : 'rgba(17,20,27,.85)',
+        delay: (i * 0.08) + 's'
+      };
+    });
+    const winner = ordered[0];
+    const mm = Math.floor(t / 60), ss = Math.floor(t % 60);
+    const myPct = me ? Math.min(100, (me.typed / textLen) * 100).toFixed(1) : '0';
+    const burnPct = Math.min(100, (s.burn / textLen) * 100).toFixed(1);
+
+    return {
+      isLanding: s.screen === 'landing',
+      isLobby: s.screen === 'lobby',
+      isArena: s.screen === 'arena',
+      isResults: s.screen === 'results',
+      isCountdown: s.phase === 'countdown',
+      countdownLabel: s.countdown === 0 ? 'GO' : String(s.countdown),
+
+      joinCode: s.joinCode,
+      joinOpacity: s.joinCode.length >= 4 ? 1 : 0.45,
+      roomCode: s.roomCode,
+      copyLabel: s.copied ? 'copied ✓' : 'copy link',
+      slots,
+      isHost: s.isHost, isGuest: !s.isHost,
+      guestHint: s.guestHint,
+      readyBtnLabel: me && me.ready ? 'Ready ✓' : 'Ready Up',
+      readyBtnColor: me && me.ready ? '#39d98a' : '#eceff4',
+      readyBtnBorder: me && me.ready ? 'rgba(57,217,138,.5)' : 'rgba(255,255,255,.2)',
+      startOpacity: allReady ? 1 : 0.4,
+
+      timeLabel: mm + ':' + String(ss).padStart(2, '0'),
+      dangerLabel, dangerColor,
+      others, myPct, burnPct,
+      lane: this.buildLane(),
+      wpm: String(myWpm),
+      acc: myAcc + '%',
+      combo: String(me ? me.combo : 0),
+      comboColor: me && me.combo >= 25 ? '#ff7a3d' : '#eceff4',
+      buffer: s.burn > 0 ? Math.round(buffer) + ' ch' : '—',
+      hotStreak: !!(me && me.combo >= 25 && me.status === 'alive' && s.phase === 'run'),
+      showBanner: !!bannerText, bannerText, bannerColor,
+
+      winnerName: winner ? winner.name : '—',
+      winnerSub: winner && winner.status === 'done' ? 'cleared the line in ' + winner.finishT.toFixed(1) + 's' : 'last one standing',
+      ranks,
+
+      onCreate: this.onCreate, onJoinInput: this.onJoinInput, onJoinKey: this.onJoinKey,
+      onJoinSubmit: this.onJoinSubmit, onCopy: this.onCopy, onToggleReady: this.onToggleReady,
+      onStart: this.onStart, onPlayAgain: this.onPlayAgain, onHome: this.onHome
+    };
+  }
+}
+</script>
+</body>
+</html>
